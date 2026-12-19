@@ -1,5 +1,27 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Юридическая техника — тренировочный зачёт</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#202e40;font:17px/1.55 system-ui,sans-serif}header{background:#254568;color:white;padding:14px max(5vw,16px);font-weight:600}main{max-width:930px;margin:7vh auto;padding:0 16px}article{background:white;border:1px solid #c5ced8;padding:clamp(20px,4vw,50px)}h1{font: bold clamp(26px,4vw,39px)/1.2 Georgia,serif;margin:12px 0 24px}small{color:#53647a}label{display:flex;align-items:baseline;gap:12px;padding:9px;border-bottom:1px solid #e4e9ef;cursor:pointer}label:has(:checked){background:#edf4fb}input{accent-color:#254568}input[type=text]{padding:12px;width:100%;font:inherit}button{font:inherit;background:#254568;color:white;padding:10px 22px;border:0;border-radius:4px;cursor:pointer;margin-top:18px}button:disabled{opacity:.5}aside{margin-top:18px;padding:12px;border-left:4px solid;background:#edf6f0;color:#205334}aside.bad{background:#fff1eb;color:#843718}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #cad4df}progress{width:100%;accent-color:#466d95}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#202e40;font:17px/1.55 system-ui,sans-serif}header{background:#254568;color:white;padding:14px max(5vw,16px);font-weight:600}main{max-width:930px;margin:7vh auto;padding:0 16px}article{background:white;border:1px solid #c5ced8;padding:clamp(20px,4vw,50px)}h1{font: bold clamp(26px,4vw,39px)/1.2 Georgia,serif;margin:12px 0 24px}small{color:#53647a}label{display:flex;align-items:baseline;gap:12px;padding:9px;border-bottom:1px solid #e4e9ef;cursor:pointer}label:has(:checked){background:#edf4fb}input{accent-color:#254568}input[type=text]{padding:12px;width:100%;font:inherit}button{font:inherit;background:#254568;color:white;padding:10px 22px;border:0;border-radius:4px;cursor:pointer;margin-top:18px}button:disabled{opacity:.5}aside{margin-top:18px;padding:12px;border-left:4px solid;background:#edf6f0;color:#205334}aside.bad{background:#fff1eb;color:#843718}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #cad4df}progress{width:100%;accent-color:#466d95}/* Стили для фиксированного футера */
+        .quiz-footer {
+            position: fixed;
+            bottom: 15px; /* Отступ от нижнего края экрана */
+            left: 50%;
+            transform: translateX(-50%); /* Точное центрирование по горизонтали */
+            text-align: center;
+            z-index: 1000; /* Чтобы футер всегда был поверх других элементов */
+        }
+        .quiz-footer a {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95em;
+            color: #7f8c8d; /* Спокойный серый цвет */
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s, border-bottom 0.2s;
+            padding-bottom: 2px;
+            border-bottom: 1px solid transparent;
+        }
+        .quiz-footer a:hover {
+            color: #3498db; /* Меняет цвет под стиль теста */
+            border-bottom: 1px solid #3498db; /* Появляется линия подчеркивания */
+        }</style>
 <header>Юридическая техника</header><main><article id="panel"></article></main><script>
 const rows=`Что обозначает термин «юридическая техника»?|Правила, средства и приёмы разработки, оформления и систематизации правовых актов|Техническое оснащение рабочего места юриста|Электронные носители правовой информации
 Как называется вводная часть нормативного правового акта?|Преамбула|Преюдиция|Гипотеза|Примечание
@@ -37,4 +59,6 @@ function question(){const i=history.length,item=attempt[i];panel.innerHTML='<sma
 const values=()=>item.type==='text'?[form.querySelector('input').value.trim()].filter(Boolean):Array.from(form.querySelectorAll(':checked'),e=>e.value);
 form.oninput=()=>btn.disabled=!values().length;form.onsubmit=e=>{e.preventDefault();if(history.length!==i||!values().length)return;const given=values(),norm=x=>x.toLowerCase().replaceAll('ё','е').replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ');const ok=item.type==='text'?item.key.some(x=>norm(x)===norm(given[0])):given.length===item.key.length&&given.every(x=>item.key.includes(x));const correct=item.type==='text'?item.key[0]:item.key.join(', ');history.push([item.q,given.join(', '),correct,ok]);form.querySelectorAll('input').forEach(el=>el.disabled=true);btn.hidden=true;const feedback=panel.querySelector('#feedback');feedback.innerHTML='<aside class="'+(ok?'':'bad')+'"><strong>'+(ok?'Правильно':'Неправильно')+'</strong><br>Правильный ответ: '+correct+'</aside><button>'+(i===19?'Показать результаты':'Следующий вопрос')+'</button>';feedback.querySelector('button').onclick=i===19?results:question;feedback.querySelector('button').focus()}}
 function results(){panel.innerHTML='<small>Попытка завершена</small><h1>Правильных ответов: '+history.filter(r=>r[3]).length+' из 20</h1><div class="scroll"><table><thead><tr><th>Вопрос</th><th>Ваш ответ</th><th>Правильный ответ</th><th>Результат</th></tr></thead><tbody></tbody></table></div><button>Начать новую попытку</button>';history.forEach(([q,a,k,ok],i)=>{const tr=panel.querySelector('tbody').insertRow();[i+1+'. '+q,a,k,ok?'Правильно':'Неправильно'].forEach(v=>tr.insertCell().textContent=v)});panel.querySelector('button').onclick=start;window.scrollTo(0,0)}home();
-</script></html>
+</script><footer class="quiz-footer">
+    <a href="https://t.me/bruhbrn" target="_blank">t.me/bruhbrn</a>
+</footer></html>
