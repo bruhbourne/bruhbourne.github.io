@@ -1,6 +1,8 @@
 # Всякая всячина 
 по всем вопросам: <https://t.me/bruhbrn>
 
+[Юртехника](https://bruhbourne.github.io/jurtech.html)
+
 [Психология](https://bruhbourne.github.io/pvpdy.html)
 
 [История России](https://bruhbourne.github.io/istoria-testik.html)
